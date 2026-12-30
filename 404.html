@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <title>Page not found · Fenil R. Doshi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <script>
+      /* Send links from the old site to their new homes. Paths are absolute
+         because GitHub Pages serves this page at whatever URL was missing. */
+      (function () {
+        var path = location.pathname.replace(/\/+$/, '').toLowerCase();
+        var moved = {
+          '/research': '/#research',
+          '/publications': '/#research',
+          '/about': '/',
+          '/about.html': '/',
+          '/cv': '/assets/files/fenil_doshi_cv.pdf',
+          '/resume': '/assets/files/fenil_doshi_cv.pdf'
+        };
+        if (moved[path]) { location.replace(moved[path]); return; }
+        // the old /files/ and /images/ folders now live under /assets/
+        var old = location.pathname.match(/^\/(files|images)\/(.+)$/);
+        if (old) { location.replace('/assets/' + old[1] + '/' + old[2] + location.search + location.hash); return; }
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="/stylesheet.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="section-header" style="text-align: center; padding-top: 18vh;">
+        <h1 class="name">Page not found</h1>
+        <p>This page doesn't exist anymore. Head back to the <a href="/">homepage</a>.</p>
+      </section>
+    </main>
+  </body>
+</html>

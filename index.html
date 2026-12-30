@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <title>Fenil R. Doshi</title>
+    <meta name="author" content="Fenil R. Doshi">
+    <meta name="description" content="Fenil R. Doshi, Ph.D. candidate at Harvard studying how humans and vision models perceive objects, bridging cognitive science, computational vision, and interpretability.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      /* Light by default; dark only if the visitor chose it before. Runs before
+         first paint so there is no flash of the wrong theme. */
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <meta property="og:title" content="Fenil R. Doshi">
+    <meta property="og:description" content="Ph.D. candidate at Harvard studying how humans and vision models perceive objects, bridging cognitive science, computational vision, and interpretability.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.fenildoshi.com/">
+    <meta property="og:image" content="https://www.fenildoshi.com/assets/images/fenil_doshi.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@fenildoshi009">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+    <link rel="stylesheet" href="stylesheet.css">
+  </head>
+
+  <body>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+    </button>
+
+    <main class="page">
+
+      <!-- ============ About ============ -->
+      <header class="bio">
+        <div class="bio-text">
+          <h1 class="name">Fenil R. Doshi</h1>
+          <p>
+            Hi, I am a Ph.D. candidate in the Dept. of Psychology at Harvard University, advised by <a href="https://visionlab.harvard.edu/george/bio">Prof. George Alvarez</a> and <a href="https://konklab.fas.harvard.edu/">Prof. Talia Konkle</a>.
+            I am grateful to be supported by the Graduate Fellowship at the <a href="https://kempnerinstitute.harvard.edu/">Kempner Institute for the Study of Natural and Artificial Intelligence</a>.
+            In summer 2026, I was a Research Fellow at <a href="https://www.goodfire.ai/">Goodfire <img class="inline-logo" src="assets/images/goodfire_logo.png" alt="" width="62" height="64"></a>.
+          </p>
+          <p class="bio-links">
+            <a href="mailto:fenil_doshi@fas.harvard.edu">Email</a> &nbsp;/&nbsp;
+            <a href="assets/files/fenil_doshi_cv.pdf">CV</a> &nbsp;/&nbsp;
+            <a href="https://scholar.google.com/citations?user=EosYhvYAAAAJ&amp;hl=en">Scholar</a> &nbsp;/&nbsp;
+            <a href="https://x.com/fenildoshi009">Twitter</a> &nbsp;/&nbsp;
+            <a href="https://github.com/feziodoshi">GitHub</a> &nbsp;/&nbsp;
+            <a href="https://www.linkedin.com/in/fenil-r-doshi/">LinkedIn</a>
+          </p>
+        </div>
+        <div class="bio-photo">
+          <img src="assets/images/fenil_doshi.jpg" alt="Fenil R. Doshi" width="782" height="800">
+        </div>
+      </header>
+
+      <!-- ============ Research ============ -->
+      <section class="section-header" id="research">
+        <h2>Research</h2>
+        <blockquote class="research-summary">
+          Broadly, I study how the human visual system transforms raw sensory input into structured, meaningful representations and how we can uncover similar mechanisms inside large-scale vision models.
+          My work bridges <strong><em>cognitive science, computational vision, and interpretability</em></strong> to understand object perception: how local elements are organized and grouped into proto-objects, how information flows through long-range interactions, and how holistic global shape ultimately emerges.
+        </blockquote>
+        <ul class="research-areas">
+          <li><strong>On the cognitive and computational side,</strong> I study whether self-supervised learning and vision-language alignment provide the inductive biases to learn holistic shape and human-like sensitivity to configural relations between object parts.</li>
+          <li><strong>On the interpretability side,</strong> we build a decomposition framework that separates positional and semantic information in Vision Transformers via spectral factorization of the query–key interaction, allowing us to isolate the circuits that govern internal information flow.</li>
+          <li><strong>On the brain/neural side,</strong> I examine the tuning and topographic organization of visual representations in humans and vision models, characterizing how perceptual grouping mechanisms (e.g., contour integration) emerge and spatially organize via self-organizing constraints.</li>
+        </ul>
+      </section>
+
+      <!-- ============ Papers ============
+           Coming next: one <article class="paper"> block per entry. -->
+
+      <!-- ============ Footer ============ -->
+      <footer class="site-footer">
+        Website template adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">here</a>.
+      </footer>
+
+    </main>
+
+    <script src="background.js"></script>
+  </body>
+</html>

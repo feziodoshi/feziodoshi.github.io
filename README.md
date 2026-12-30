@@ -11,8 +11,9 @@ It is a single static page with no build step. The layout is adapted from [Jon B
 | `index.html` | The homepage |
 | `stylesheet.css` | All styles, including the light and dark themes |
 | `background.js` | Animated margin background and the light/dark toggle |
-| `images/` | Profile photo, favicon and paper thumbnails |
-| `files/` | CV, posters and standalone explainer pages. These URLs are linked from elsewhere, so don't rename them |
+| `404.html` | "Page not found" page. Also redirects old URLs: `/research`, `/publications`, `/about`, `/cv`, and anything under the old `/files/` or `/images/` folders → `/assets/…` |
+| `assets/images/` | Profile photo, logos and paper thumbnails |
+| `assets/files/` | CV, posters, paper PDFs and standalone explainer pages (`extra/`). These URLs get shared, so avoid renaming them |
 | `CNAME` | Custom domain (`www.fenildoshi.com`). Don't delete |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without running Jekyll |
 

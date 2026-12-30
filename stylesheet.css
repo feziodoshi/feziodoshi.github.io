@@ -1,0 +1,285 @@
+/* ==========================================================================
+   www.fenildoshi.com
+   Layout adapted from Jon Barron's website
+   (https://github.com/jonbarron/jonbarron.github.io), with a warm
+   Goodfire-inspired palette and light/dark themes.
+
+   Theme: set as data-theme="light" | "dark" on <html> (light by default;
+   the toggle button remembers the visitor's choice).
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #fbfaf6;               /* warm paper */
+  --surface: #f3f2ec;          /* buttons */
+  --border: rgba(29, 39, 42, 0.14);
+  --border-strong: rgba(29, 39, 42, 0.28);
+  --tint: rgba(224, 86, 27, 0.05);
+  --text: #1d272a;             /* ink */
+  --text-muted: #6b7275;
+  --accent: #b23f0b;           /* links (≈5.6:1 contrast on --bg) */
+  --accent-hover: #e0561b;
+  --highlight-bg: #fcf3d9;     /* highlighted paper rows */
+
+  /* background animation colors (r, g, b) — used by background.js */
+  --fx-pos: 224, 86, 27;       /* positional arcs: fire */
+  --fx-sem: 182, 43, 61;       /* semantic arcs: crimson */
+  --fx-ink: 29, 39, 42;        /* patch grid */
+  --fx-glow: 237, 87, 0;       /* activated patches */
+  --fx-strength: 1;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #1d272a;               /* ink as background */
+  --surface: #243034;
+  --border: rgba(243, 242, 236, 0.15);
+  --border-strong: rgba(243, 242, 236, 0.3);
+  --tint: rgba(242, 138, 79, 0.07);
+  --text: #ecebe4;
+  --text-muted: #9aa2a4;
+  --accent: #f28a4f;           /* ≈6:1 contrast on --bg */
+  --accent-hover: #ffd27a;
+  --highlight-bg: #2c2f2b;
+
+  --fx-pos: 242, 138, 79;
+  --fx-sem: 255, 210, 122;
+  --fx-ink: 243, 242, 236;
+  --fx-glow: 255, 196, 120;
+  --fx-strength: 0.85;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lato', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: var(--accent-hover);
+}
+
+h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 22px;
+}
+
+/* ---- background canvas (drawn by background.js) ---- */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- page ---- */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 8px 8px 24px;
+}
+
+/* ---- header: bio + photo ---- */
+.bio {
+  display: flex;
+  align-items: center;
+}
+
+.bio-text {
+  width: 63%;
+  padding: 2.5%;
+  line-height: 1.45;
+}
+
+.bio-photo {
+  width: 37%;
+  padding: 2.5%;
+}
+
+.bio-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.name {
+  padding-top: 20px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 32px;
+  text-align: center;
+}
+
+.bio-links {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.inline-logo {
+  height: 1.15em;
+  width: auto;
+  vertical-align: -0.2em;
+  margin-left: 2px;
+}
+
+/* ---- sections ---- */
+.section-header {
+  padding: 16px;
+  line-height: 1.45;
+}
+
+.section-header h2 {
+  margin-bottom: 12px;
+}
+
+.research-summary {
+  margin: 0 0 14px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 6px 6px 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.research-summary:hover {
+  background-color: var(--tint);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.research-areas {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.research-areas li {
+  margin: 8px 0;
+}
+
+.highlight {
+  background-color: var(--highlight-bg);
+}
+
+/* ---- footer ---- */
+.site-footer {
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 18px;
+  padding: 0 16px;
+}
+
+/* ---- light/dark toggle ---- */
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.25s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--accent-hover);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* show the moon in light mode (switch to dark) and the sun in dark mode */
+[data-theme="light"] .icon-sun,
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* ---- phones ---- */
+@media (max-width: 640px) {
+  .page {
+    padding: 0 0 24px;
+  }
+
+  .bio {
+    flex-direction: column-reverse;
+  }
+
+  .bio-text {
+    width: 100%;
+    padding: 8px 16px;
+  }
+
+  .bio-photo {
+    width: 100%;
+    padding: 20px 16px 0;
+    text-align: center;
+  }
+
+  .bio-photo img {
+    width: 148px;
+    margin: 0 auto;
+  }
+
+  .name {
+    padding-top: 8px;
+    font-size: 28px;
+  }
+
+  .theme-toggle {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .research-summary {
+    transition: none;
+  }
+
+  .research-summary:hover {
+    transform: none;
+  }
+}
