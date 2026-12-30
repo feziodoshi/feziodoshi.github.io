@@ -1,2 +1,8 @@
-_site/
+# macOS Finder metadata
+.DS_Store
 
+# local scratch work and previews (not part of the site)
+scratch/
+
+# leftover Jekyll build output
+_site/
