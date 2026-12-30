@@ -9,7 +9,7 @@
    and keys light up when an arc lands.
 
    Layouts
-     >= 1100px wide: fixed canvas, drawn only in the two side margins, fading
+     >= 1180px wide: fixed canvas, drawn only in the two side margins, fading
                      out toward the content column.
      narrower:       a band at the top of the page behind the header, fading
                      downward; it scrolls away and pauses when off-screen.
@@ -53,9 +53,9 @@
   }
 
   /* ---------------- canvas setup ---------------- */
-  var CONTENT_WIDTH = 816;      // .page max-width in stylesheet.css
+  var CONTENT_WIDTH = 900;      // .page max-width in stylesheet.css
   var GAP = 12;                 // breathing room between the effect and the content
-  var MARGIN_LAYOUT_MIN = 1100; // below this, use the top band instead of margins
+  var MARGIN_LAYOUT_MIN = 1180; // below this, use the top band instead of margins
   var BAND_MAX = 360;           // band height on phones (px)
   var BAND_ALPHA = 0.8;         // band is a touch fainter: text sits on top of it
   var INTENSITY = 1.5;          // overall strength of the effect

@@ -13,6 +13,7 @@
         var t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
         document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.add('js');   // lets CSS fold the research cards only when the script can open them
       })();
     </script>
     <meta property="og:title" content="Fenil R. Doshi">
@@ -60,21 +61,335 @@
       </header>
 
       <!-- ============ Research ============ -->
-      <section class="section-header" id="research">
+      <section class="section-header research" id="research" tabindex="0">
         <h2>Research</h2>
         <blockquote class="research-summary">
           Broadly, I study how the human visual system transforms raw sensory input into structured, meaningful representations and how we can uncover similar mechanisms inside large-scale vision models.
-          My work bridges <strong><em>cognitive science, computational vision, and interpretability</em></strong> to understand object perception: how local elements are organized and grouped into proto-objects, how information flows through long-range interactions, and how holistic global shape ultimately emerges.
+          My work bridges <strong>cognitive science, computational vision, and interpretability</strong> to understand object perception: how local elements are organized and grouped into proto-objects, how information flows through long-range interactions, and how holistic global shape ultimately emerges.
         </blockquote>
-        <ul class="research-areas">
-          <li><strong>On the cognitive and computational side,</strong> I study whether self-supervised learning and vision-language alignment provide the inductive biases to learn holistic shape and human-like sensitivity to configural relations between object parts.</li>
-          <li><strong>On the interpretability side,</strong> we build a decomposition framework that separates positional and semantic information in Vision Transformers via spectral factorization of the query–key interaction, allowing us to isolate the circuits that govern internal information flow.</li>
-          <li><strong>On the brain/neural side,</strong> I examine the tuning and topographic organization of visual representations in humans and vision models, characterizing how perceptual grouping mechanisms (e.g., contour integration) emerge and spatially organize via self-organizing constraints.</li>
-        </ul>
+        <!-- The three directions, shown on desktop only. research.js keeps them
+             folded away until the section is hovered, then grows three arrows
+             from the summary into these cards. Phones and tablets show only
+             the summary above. -->
+        <div class="research-hint" aria-hidden="true">
+          <svg viewBox="0 0 40 16"><path d="M20 1v5M20 6C20 11 6 9 6 15M20 6v9M20 6c0 5 14 3 14 9"/></svg>
+          <span>hover to see the three directions</span>
+        </div>
+        <svg class="research-arrows" aria-hidden="true"></svg>
+        <div class="research-expand">
+          <div class="research-cards">
+            <article class="research-card">
+              <h3>Cognitive &amp; Computational</h3>
+              <p>I study whether self-supervised learning and vision-language alignment provide the inductive biases to learn holistic shape and human-like sensitivity to configural relations between object parts.</p>
+            </article>
+            <article class="research-card">
+              <h3>Interpretability</h3>
+              <p>We build a decomposition framework that separates positional and semantic information in Vision Transformers via spectral factorization of the query–key interaction, allowing us to isolate the circuits that govern internal information flow.</p>
+            </article>
+            <article class="research-card">
+              <h3>Brain &amp; Neural</h3>
+              <p>I examine the tuning and topographic organization of visual representations in humans and vision models, characterizing how perceptual grouping mechanisms (e.g., contour integration) emerge and spatially organize via self-organizing constraints.</p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <!-- ============ Papers ============
-           Coming next: one <article class="paper"> block per entry. -->
+      <!-- ============ Publications ============
+           One <article class="paper"> per entry, newest first. Add class
+           "highlight" to an <article> to shade it. Thumbnails live in
+           assets/publication_thumbnails/. A link that isn't ready yet is a
+           <span class="link-pending"> instead of an <a>. -->
+      <section class="section-header" id="publications">
+        <h2>Publications</h2>
+      </section>
+
+      <div class="papers">
+
+        <!-- Sparse Compositionality (ICLR 2027) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <video src="assets/publication_thumbnails/sparse_compositionality.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+          </div>
+          <div class="paper-info">
+            <span class="paper-title">Sparse Compositionality Identifies Features of Computation</span>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Matthew Kowal, Satchel Grant, Michael A. Lepori, Neehar Kondapaneni, Lee Sharkey, Lucius Bushnaq, Eric Todd, Mozes Jacobs, Matthew Finlayson, George A. Alvarez, Talia Konkle, Siddharth Boppana, Thomas Dooms, Thomas McGrath, Owen Lewis, Atticus Geiger, Ekdeep Singh Lubana, Usha Bhalla, Thomas Fel, Jack Merullo</div>
+            <div class="paper-venue"><em>ICLR</em>, 2027</div>
+            <div class="paper-links"><span class="link-pending" title="Link coming soon">paper</span></div>
+          </div>
+        </article>
+
+        <!-- Structuring Sparsity (under review) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <video src="assets/publication_thumbnails/block_sparse_featurizers.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://arxiv.org/abs/2606.25234">Structuring Sparsity: Block-Sparse Featurizers Capture Visual Concept Manifolds</a>
+            <div class="paper-authors">Thomas Fel, Matthew Kowal, Mozes Jacobs, Dron Hazra, Usha Bhalla, Lee Sharkey, Lucius Bushnaq, Satchel Grant, Tal Haklay, Thomas Icard, Can Rager, Michael Pearce, Daniel Wurgaft, Aiden Swann, <strong>Fenil R. Doshi</strong>, Siddharth Boppana, Curt Tigges, Nick Cammarata, Thomas Serre, Vasudev Shyam, Owen Lewis, Thomas McGrath, Jack Merullo, Ekdeep Singh Lubana, Atticus Geiger</div>
+            <div class="paper-venue"><em>arXiv</em>, 2026</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2606.25234">paper</a> /
+              <a href="https://www.goodfire.com/research/bsf-vision">blog</a> /
+              <a href="https://github.com/goodfire-ai/block-sparse-featurizer">code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Neural Geometry in VLA Models (ICLR 2027) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <video src="assets/publication_thumbnails/vla_geometry.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://arxiv.org/abs/2610.20840">A Phenomenology of Neural Geometry in Vision-Language-Action Models</a>
+            <div class="paper-authors">Mozes Jacobs, Aiden Swann, Mathilde Papillon, Siddharth Boppana, <strong>Fenil R. Doshi</strong>, Usha Bhalla, Thomas Icard, Matt Feiszli, Thomas McGrath, Vasudev Shyam, Demba Ba, Leon Bergen, Nina Miolane, Owen Lewis, Jack Merullo, Ekdeep Singh Lubana, Atticus Geiger, Matthew Kowal, Thomas Fel</div>
+            <div class="paper-venue"><em>ICLR</em>, 2027</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2610.20840">paper</a> /
+              <a href="https://github.com/goodfire-ai/vla-geometry">code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Neural Geometry as a Learning Signal (ICLR 2027) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/neural_geometry_supervision.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://arxiv.org/abs/2611.26832">Neural Geometry as a Learning Signal</a>
+            <div class="paper-authors">Eric Todd, Tal Haklay, Nikhil Prakash, Matthew Finlayson, Michael Hanna, <strong>Fenil R. Doshi</strong>, Daniel Wurgaft, Thomas McGrath, Owen Lewis, David Bau, Jack Merullo, Ekdeep Singh Lubana, Matthew Kowal, Thomas Fel, Atticus Geiger</div>
+            <div class="paper-venue"><em>ICLR</em>, 2027</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2611.26832">paper</a> /
+              <a href="https://github.com/goodfire-ai/geometric-supervision">code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Error-Correcting Basins (ICLR 2027) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/error_correcting_basins.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://arxiv.org/abs/2610.04183">Language Model Activations Inhabit Privileged Error-Correcting Basins</a>
+            <div class="paper-authors">Matthew Finlayson, Francisco Pernice, Eric Todd, Amir Zur, Daniel Wurgaft, <strong>Fenil R. Doshi</strong>, Vasudev Shyam, Matt Feiszli, Satchel Grant, Lucius Bushnaq, Tal Haklay, Usha Bhalla, Matthew Kowal, Thomas Fel, Jack Merullo, Atticus Geiger, Xiang Ren, Owen Lewis, Ekdeep Singh Lubana</div>
+            <div class="paper-venue"><em>ICLR</em>, 2027</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2610.04183">paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- BFD (arXiv 2026) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/bfd.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://arxiv.org/abs/2601.05328">Bi-orthogonal Factor Decomposition for Vision Transformers</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Thomas Fel, Talia Konkle, George A. Alvarez</div>
+            <div class="paper-venue"><em>arXiv</em>, 2026</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2601.05328">paper</a> /
+              <a href="https://www.fenildoshi.com/bfd-transformers/">project page</a> /
+              <a href="https://github.com/feziodoshi/bfd">code</a> /
+              <a href="https://x.com/fenildoshi009/status/2011203284300939483">twitter</a> /
+              <a href="https://www.fenildoshi.com/factor_flow_viz/dashboard/dinov2_vitb14_reg_lc/network_dashboard_backward/">dashboard</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Visual Anagrams (NeurIPS 2025) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/visual_anagrams.gif" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/visual_anagrams_strip.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://arxiv.org/abs/2507.00493">Visual Anagrams Reveal Hidden Differences in Holistic Shape Processing Across Vision Models</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Thomas Fel, Talia Konkle, George A. Alvarez</div>
+            <div class="paper-venue"><em>NeurIPS</em>, 2025</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2507.00493">paper</a> /
+              <a href="https://www.fenildoshi.com/configural-shape/">project page</a> /
+              <a href="assets/files/neurips_25.pdf">poster</a> /
+              <a href="https://x.com/fenildoshi009/status/1968807305811492940">twitter</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Local to Contextually-Enriched Local Representations (NeurIPS 2025 workshop).
+             "Seeing the Whole Changes the Parts" (under review) will take over this row when public. -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/local_to_contextual.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://openreview.net/pdf?id=2XA7zVjoej">From Local to Contextually-Enriched Local Representations: A Mechanism for Holistic Processing in DINOv2 ViTs</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Thomas Fel, Talia Konkle, George A. Alvarez</div>
+            <div class="paper-venue"><em>NeurIPS Mechanistic Interpretability Workshop</em>, 2025</div>
+            <div class="paper-links">
+              <a href="https://openreview.net/pdf?id=2XA7zVjoej">paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Local vs. global processing (VSS 2025, no paper) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/local_global_dvcl.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://jov.arvojournals.org/article.aspx?articleid=2809981">Disentangling Local and Global Processing in Deep Neural Networks</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Thomas Fel, Talia Konkle, George A. Alvarez</div>
+            <div class="paper-venue"><em>Vision Sciences Society (VSS)</em>, 2025</div>
+            <div class="paper-links">
+              <a href="https://jov.arvojournals.org/article.aspx?articleid=2809981">abstract</a> /
+              <a href="assets/files/vss_25.pdf">poster</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Contour integration (PLOS Comp Bio 2025) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/contour_integration.gif" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013391">A feedforward mechanism for human-like contour integration</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Talia Konkle, George A. Alvarez</div>
+            <div class="paper-venue"><em>PLOS Computational Biology</em>, 2025</div>
+            <div class="paper-links">
+              <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013391">paper</a> /
+              <a href="https://github.com/feziodoshi/dnn_contour_integration">code</a> /
+              <a href="https://x.com/fenildoshi009/status/1960040583961223229">twitter</a> /
+              <a href="https://www.youtube.com/watch?v=PsmZAMGeV6A">VSS 2022 talk</a> /
+              <a href="https://kempnerinstitute.harvard.edu/news/ai-vision-models-can-mimic-a-key-step-in-how-the-human-brain-perceives-shapes/">Kempner article</a> /
+              <a href="https://2023.ccneuro.org/proceedings/0000361.pdf">CCN 2023 paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Configural shape (CCN 2024; the VSS 2024 abstract is the same project) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/configural_shape_ccn24.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://2024.ccneuro.org/pdf/400_Paper_authored_d4-final.pdf">Configural-Shape Representation in Deep Neural Networks</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Talia Konkle, George A. Alvarez</div>
+            <div class="paper-venue"><em>Cognitive Computational Neuroscience (CCN)</em>, 2024</div>
+            <div class="paper-links">
+              <a href="https://2024.ccneuro.org/pdf/400_Paper_authored_d4-final.pdf">paper</a> /
+              <a href="assets/files/ccn_24.pdf">poster</a> /
+              <a href="https://jov.arvojournals.org/article.aspx?articleid=2801825">VSS 2024 abstract</a> /
+              <a href="assets/files/vss_24.pdf">VSS 2024 poster</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cortical topography (Science Advances 2023) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/cortical_topography.gif" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://www.science.org/doi/10.1126/sciadv.ade8187">Cortical topographic motifs emerge in a self-organized map of object space</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Talia Konkle</div>
+            <div class="paper-venue"><em>Science Advances</em>, 2023</div>
+            <div class="paper-links">
+              <a href="https://www.science.org/doi/10.1126/sciadv.ade8187">paper</a> /
+              <a href="https://osf.io/djnxb/?view_only=af11ad10c326484a97cd099d3f6b9142">code</a> /
+              <a href="https://x.com/fenildoshi009/status/1567956934971768832">twitter</a> /
+              <a href="https://www.youtube.com/watch?v=zZvrIuoxU6Y">VSS 2021 talk</a> /
+              <a href="https://jov.arvojournals.org/article.aspx?articleid=2777459">VSS 2021 abstract</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Face-deprived networks (VSS 2023, no paper) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/face_deprived.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://jov.arvojournals.org/article.aspx?articleid=2791966">Face-deprived networks show distributed but not clustered face-selective maps</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Talia Konkle</div>
+            <div class="paper-venue"><em>Vision Sciences Society (VSS)</em>, 2023</div>
+            <div class="paper-links">
+              <a href="https://jov.arvojournals.org/article.aspx?articleid=2791966">abstract</a> /
+              <a href="assets/files/vss_23.pdf">poster</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Visual working memory (VSS 2020, no paper) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/working_memory.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://jov.arvojournals.org/article.aspx?articleid=2771225">Using Deep Convolutional Neural Networks to Examine the Role of Representational Similarity in Visual Working Memory</a>
+            <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Hrag Pailian, George A. Alvarez</div>
+            <div class="paper-venue"><em>Vision Sciences Society (VSS)</em>, 2020</div>
+            <div class="paper-links">
+              <a href="https://jov.arvojournals.org/article.aspx?articleid=2771225">abstract</a> /
+              <a href="https://www.youtube.com/watch?v=TLvh2EuWP4s">poster video</a> /
+              <a href="https://www.youtube.com/watch?v=WYJMv55Z8-0">co-author talk</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stability (SVRHM 2019; the CCN 2019 paper is the same project) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/stability.gif" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="assets/files/neurips_2019_svrhm.pdf">Shared Representations of Stability in Humans, Supervised, &amp; Unsupervised Neural Networks</a>
+            <div class="paper-authors">Colin Conwell, <strong>Fenil R. Doshi</strong>, George A. Alvarez</div>
+            <div class="paper-venue"><em>SVRHM Workshop at NeurIPS</em>, 2019</div>
+            <div class="paper-links">
+              <a href="assets/files/neurips_2019_svrhm.pdf">paper</a> /
+              <a href="https://2019.ccneuro.org/proceedings/0000605.pdf">CCN 2019 paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Irradiation embrittlement (npj Comput. Mater. 2022) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/embrittlement.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://www.nature.com/articles/s41524-022-00760-4">Machine learning predictions of irradiation embrittlement in reactor pressure vessel steels</a>
+            <div class="paper-authors">Yu-chen Liu, Henry Wu, Tam Mayeshiba, Benjamin Afflerbach, Ryan Jacobs, Josh Perry, Jerit George, Josh Cordell, Jinyu Xia, Hao Yuan, Aren Lorenson, Haotian Wu, Matthew Parker, <strong>Fenil R. Doshi</strong>, Alexander Politowicz, Linda Xiao, Dane Morgan, Peter Wells, Nathan Almirall, Takuya Yamamoto, G. Robert Odette</div>
+            <div class="paper-venue"><em>npj Computational Materials</em>, 2022</div>
+            <div class="paper-links">
+              <a href="https://www.nature.com/articles/s41524-022-00760-4">paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Adaptive adversarial networks (Nature BME 2021) -->
+        <article class="paper">
+          <div class="paper-thumb">
+            <img src="assets/publication_thumbnails/medical_adversarial.png" alt="" loading="lazy">
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://www.nature.com/articles/s41551-021-00733-w">Adaptive adversarial neural networks for the analysis of lossy and domain-shifted datasets of medical images</a>
+            <div class="paper-authors">Manoj Kumar Kanakasabapathy, Prudhvi Thirumalaraju, Hemanth Kandula, <strong>Fenil R. Doshi</strong>, Anjali Devi Sivakumar, Deeksha Kartik, Raghav Gupta, Rohan Pooniwala, John A. Branda, Athe M. Tsibris, Daniel R. Kuritzkes, John C. Petrozza, Charles L. Bormann, Hadi Shafiee</div>
+            <div class="paper-venue"><em>Nature Biomedical Engineering</em>, 2021</div>
+            <div class="paper-links">
+              <a href="https://www.nature.com/articles/s41551-021-00733-w">paper</a> /
+              <a href="https://www.fertstert.org/article/S0015-0282(18)31848-X/fulltext">Fertility &amp; Sterility abstract</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
 
       <!-- ============ Footer ============ -->
       <footer class="site-footer">
@@ -84,5 +399,6 @@
     </main>
 
     <script src="background.js"></script>
+    <script src="research.js"></script>
   </body>
 </html>

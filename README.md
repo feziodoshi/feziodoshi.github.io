@@ -11,6 +11,7 @@ It is a single static page with no build step. The layout is adapted from [Jon B
 | `index.html` | The homepage |
 | `stylesheet.css` | All styles, including the light and dark themes |
 | `background.js` | Animated margin background and the light/dark toggle |
+| `research.js` | The Research section's three directions, which branch out of the summary on hover (desktop only; phones and tablets show just the summary) |
 | `404.html` | "Page not found" page. Also redirects old URLs: `/research`, `/publications`, `/about`, `/cv`, and anything under the old `/files/` or `/images/` folders → `/assets/…` |
 | `assets/images/` | Profile photo, logos and paper thumbnails |
 | `assets/files/` | CV, posters, paper PDFs and standalone explainer pages (`extra/`). These URLs get shared, so avoid renaming them |

@@ -103,7 +103,7 @@ h2 {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 816px;
+  max-width: 900px;            /* Barron's original is 816px */
   margin: 0 auto;
   padding: 8px 8px 24px;
 }
@@ -127,6 +127,8 @@ h2 {
 
 .bio-photo img {
   width: 100%;
+  max-width: 212px;            /* about the height of the text beside it */
+  margin: 0 auto;
   height: auto;
   display: block;
   aspect-ratio: 1;
@@ -135,14 +137,15 @@ h2 {
 }
 
 .name {
-  padding-top: 20px;
-  margin: 0;
+  padding-top: 10px;
+  margin: 0 0 12px;
   font-weight: 400;
   font-size: 32px;
   text-align: center;
 }
 
 .bio-links {
+  margin-top: 34px;
   text-align: center;
   color: var(--text-muted);
 }
@@ -178,13 +181,206 @@ h2 {
   transform: translateY(-1px);
 }
 
-.research-areas {
-  margin: 0;
-  padding-left: 20px;
+/* ---- research: three directions under the summary ----
+   With a mouse and room for three columns, research.js folds the cards away
+   and opens the section on hover: three arrows grow from a dot under the
+   summary, each led by its arrowhead, and a card fades in where each lands.
+   Phones and tablets show only the summary. (Without JavaScript, a desktop
+   shows the three columns as they are.) Keep the media query below in step with
+   ANIMATED in research.js. */
+.research {
+  position: relative;
+  outline: none;
 }
 
-.research-areas li {
-  margin: 8px 0;
+/* phones and tablets: the summary only */
+.research-hint,
+.research-arrows,
+.research-expand {
+  display: none;
+}
+
+.research-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 8px 0 6px;
+}
+
+/* no boxes: each arrow lands on a centred heading, like a label in a
+   figure, with the text in a plain column underneath */
+.research-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent);
+}
+
+.research-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.arrow-line {
+  fill: none;
+  stroke: var(--accent-hover);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.arrow-head {
+  fill: var(--accent-hover);
+  stroke: none;
+  shape-rendering: geometricPrecision;
+  opacity: 0;
+}
+
+.arrow-root {
+  fill: var(--accent-hover);
+  opacity: 0;
+  transition: opacity 0.2s ease 0.3s;  /* closing: waits for the arrows to return */
+}
+
+.research.is-open .arrow-root {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* desktop: the three directions, animated when the script runs */
+@media (hover: hover) and (min-width: 641px) {
+  .research-expand {
+    display: block;
+  }
+
+  .research .research-summary {
+    margin-bottom: 10px;
+  }
+
+  .js .research-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 22px;
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: opacity 0.3s ease 0.4s;
+  }
+
+  .research-hint svg {
+    width: 28px;
+    height: 12px;
+    fill: none;
+    stroke: var(--accent-hover);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+
+  .research.is-open .research-hint {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  /* the script sets the height: 0 when closed, the cards' height when open */
+  .js .research-expand {
+    height: 0;
+    overflow: hidden;
+  }
+
+  .js .research-arrows {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .js .research-cards {
+    padding-top: 58px;                  /* room for the arrows */
+  }
+
+  .js .research-card {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.35s ease;   /* closing */
+  }
+
+  .research.is-open .research-card {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* each card appears as its arrowhead lands */
+  .research.is-open .research-card:nth-child(1) { transition-delay: 0.36s; }
+  .research.is-open .research-card:nth-child(2) { transition-delay: 0.32s; }
+  .research.is-open .research-card:nth-child(3) { transition-delay: 0.40s; }
+}
+
+/* while the page below slides into place, it covers what is being revealed */
+.is-sliding {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+}
+
+/* ---- publications ---- */
+.papers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.paper-thumb img,
+.paper-thumb video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.paper-thumb > * + * {
+  margin-top: 6px;
+}
+
+.paper-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+span.paper-title {
+  color: var(--text);
+}
+
+.paper-authors,
+.paper-venue,
+.paper-links {
+  margin-top: 3px;
+}
+
+.paper-links {
+  color: var(--text-muted);
+}
+
+/* a link that isn't online yet */
+.link-pending {
+  color: var(--text-muted);
+  border-bottom: 1px dotted var(--border-strong);
+  cursor: help;
 }
 
 .highlight {
@@ -267,6 +463,20 @@ h2 {
     font-size: 28px;
   }
 
+  .bio-links {
+    margin-top: 20px;
+  }
+
+  /* thumbnail above the text */
+  .paper {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .paper-thumb {
+    max-width: 340px;
+  }
+
   .theme-toggle {
     top: 10px;
     right: 10px;
@@ -275,8 +485,11 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   body,
-  .research-summary {
-    transition: none;
+  .research-summary,
+  .research-hint,
+  .research-card,
+  .arrow-root {
+    transition: none !important;
   }
 
   .research-summary:hover {
