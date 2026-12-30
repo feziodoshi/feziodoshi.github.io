@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Fenil R. Doshi</title>
+  <!-- a brain wired like a circuit: side view, traces ending in dots -->
+  <g fill="none" stroke="#e0561b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 47C19 49 10 45 10 37 4 34 4 24 11 21 11 12 20 7 28 10 32 5 42 5 46 10 53 9 59 15 58 22 63 27 61 36 55 38 54 44 47 47 40 45"/>
+    <path d="M35 45v10"/>
+    <path d="M10 30h10l6-6"/>
+    <path d="M37 7.5V16l5 5"/>
+    <path d="M59 31H50l-6 6"/>
+    <path d="M19 46l5-7"/>
+  </g>
+  <g fill="#e0561b"><circle cx="29.5" cy="20.5" r="4"/><circle cx="45" cy="24" r="4"/><circle cx="40.5" cy="40.5" r="4"/><circle cx="26" cy="35.5" r="4"/><circle cx="35" cy="58.5" r="2.8"/></g>
+</svg>

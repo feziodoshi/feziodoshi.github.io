@@ -4,8 +4,11 @@
     <meta charset="utf-8">
     <title>Fenil R. Doshi</title>
     <meta name="author" content="Fenil R. Doshi">
-    <meta name="description" content="Fenil R. Doshi, Ph.D. candidate at Harvard studying how humans and vision models perceive objects, bridging cognitive science, computational vision, and interpretability.">
+    <meta name="description" content="Fenil R. Doshi, Ph.D. candidate at Harvard studying how humans and vision models perceive objects, bridging cognitive science, mechanistic interpretability, and neuro-ai.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <script>
       /* Light by default; dark only if the visitor chose it before. Runs before
          first paint so there is no flash of the wrong theme. */
@@ -17,7 +20,7 @@
       })();
     </script>
     <meta property="og:title" content="Fenil R. Doshi">
-    <meta property="og:description" content="Ph.D. candidate at Harvard studying how humans and vision models perceive objects, bridging cognitive science, computational vision, and interpretability.">
+    <meta property="og:description" content="Ph.D. candidate at Harvard studying how humans and vision models perceive objects, bridging cognitive science, mechanistic interpretability, and neuro-ai.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.fenildoshi.com/">
     <meta property="og:image" content="https://www.fenildoshi.com/assets/images/fenil_doshi.jpg">
@@ -65,7 +68,7 @@
         <h2>Research</h2>
         <blockquote class="research-summary">
           Broadly, I study how the human visual system transforms raw sensory input into structured, meaningful representations and how we can uncover similar mechanisms inside large-scale vision models.
-          My work bridges <strong>cognitive science, computational vision, and interpretability</strong> to understand object perception: how local elements are organized and grouped into proto-objects, how information flows through long-range interactions, and how holistic global shape ultimately emerges.
+          My work bridges <strong>cognitive science, mechanistic interpretability, and neuro-ai</strong> to understand object perception: how local elements are organized and grouped into proto-objects, how information flows through long-range interactions, and how holistic global shape ultimately emerges in biological and artificial systems.
         </blockquote>
         <!-- The three directions, shown on desktop only. research.js keeps them
              folded away until the section is hovered, then grows three arrows
@@ -96,9 +99,14 @@
 
       <!-- ============ Publications ============
            One <article class="paper"> per entry, newest first. Add class
-           "highlight" to an <article> to shade it. Thumbnails live in
-           assets/publication_thumbnails/. A link that isn't ready yet is a
-           <span class="link-pending"> instead of an <a>. -->
+           "highlight" to an <article> to shade it. A link that isn't ready
+           yet is a <span class="link-pending"> instead of an <a>.
+           Thumbnails live in assets/publication_thumbnails/, sized for the
+           page (WebP images about 640px wide; animations as short MP4 loops,
+           each with a first-frame poster in posters/). The full-size
+           originals are kept in assets/publication_thumbnails_ogsize/.
+           Animations load as they scroll into view (thumbnails.js); give
+           each one width/height so the page doesn't jump while loading. -->
       <section class="section-header" id="publications">
         <h2>Publications</h2>
       </section>
@@ -108,7 +116,7 @@
         <!-- Sparse Compositionality (ICLR 2027) -->
         <article class="paper">
           <div class="paper-thumb">
-            <video src="assets/publication_thumbnails/sparse_compositionality.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+            <video data-src="assets/publication_thumbnails/sparse_compositionality.mp4" poster="assets/publication_thumbnails/posters/sparse_compositionality.webp" width="640" height="554" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <div class="paper-info">
             <span class="paper-title">Sparse Compositionality Identifies Features of Computation</span>
@@ -121,7 +129,7 @@
         <!-- Structuring Sparsity (under review) -->
         <article class="paper">
           <div class="paper-thumb">
-            <video src="assets/publication_thumbnails/block_sparse_featurizers.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+            <video data-src="assets/publication_thumbnails/block_sparse_featurizers.mp4" poster="assets/publication_thumbnails/posters/block_sparse_featurizers.webp" width="640" height="672" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2606.25234">Structuring Sparsity: Block-Sparse Featurizers Capture Visual Concept Manifolds</a>
@@ -138,7 +146,7 @@
         <!-- Neural Geometry in VLA Models (ICLR 2027) -->
         <article class="paper">
           <div class="paper-thumb">
-            <video src="assets/publication_thumbnails/vla_geometry.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+            <video data-src="assets/publication_thumbnails/vla_geometry.mp4" poster="assets/publication_thumbnails/posters/vla_geometry.webp" width="640" height="254" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2610.20840">A Phenomenology of Neural Geometry in Vision-Language-Action Models</a>
@@ -154,7 +162,7 @@
         <!-- Neural Geometry as a Learning Signal (ICLR 2027) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/neural_geometry_supervision.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/neural_geometry_supervision.webp" width="640" height="470" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2611.26832">Neural Geometry as a Learning Signal</a>
@@ -170,7 +178,7 @@
         <!-- Error-Correcting Basins (ICLR 2027) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/error_correcting_basins.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/error_correcting_basins.webp" width="640" height="298" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2610.04183">Language Model Activations Inhabit Privileged Error-Correcting Basins</a>
@@ -185,7 +193,7 @@
         <!-- BFD (arXiv 2026) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/bfd.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/bfd.webp" width="640" height="355" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2601.05328">Bi-orthogonal Factor Decomposition for Vision Transformers</a>
@@ -204,8 +212,8 @@
         <!-- Visual Anagrams (NeurIPS 2025) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/visual_anagrams.gif" alt="" loading="lazy">
-            <img src="assets/publication_thumbnails/visual_anagrams_strip.png" alt="" loading="lazy">
+            <video data-src="assets/publication_thumbnails/visual_anagrams.mp4" poster="assets/publication_thumbnails/posters/visual_anagrams.webp" width="622" height="200" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <img src="assets/publication_thumbnails/visual_anagrams_strip.webp" width="640" height="99" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2507.00493">Visual Anagrams Reveal Hidden Differences in Holistic Shape Processing Across Vision Models</a>
@@ -224,7 +232,7 @@
              "Seeing the Whole Changes the Parts" (under review) will take over this row when public. -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/local_to_contextual.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/local_to_contextual.webp" width="640" height="362" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://openreview.net/pdf?id=2XA7zVjoej">From Local to Contextually-Enriched Local Representations: A Mechanism for Holistic Processing in DINOv2 ViTs</a>
@@ -239,7 +247,7 @@
         <!-- Local vs. global processing (VSS 2025, no paper) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/local_global_dvcl.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/local_global_dvcl.webp" width="640" height="302" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://jov.arvojournals.org/article.aspx?articleid=2809981">Disentangling Local and Global Processing in Deep Neural Networks</a>
@@ -255,7 +263,7 @@
         <!-- Contour integration (PLOS Comp Bio 2025) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/contour_integration.gif" alt="" loading="lazy">
+            <video data-src="assets/publication_thumbnails/contour_integration.mp4" poster="assets/publication_thumbnails/posters/contour_integration.webp" width="640" height="214" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013391">A feedforward mechanism for human-like contour integration</a>
@@ -275,7 +283,7 @@
         <!-- Configural shape (CCN 2024; the VSS 2024 abstract is the same project) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/configural_shape_ccn24.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/configural_shape_ccn24.webp" width="640" height="299" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://2024.ccneuro.org/pdf/400_Paper_authored_d4-final.pdf">Configural-Shape Representation in Deep Neural Networks</a>
@@ -293,7 +301,7 @@
         <!-- Cortical topography (Science Advances 2023) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/cortical_topography.gif" alt="" loading="lazy">
+            <video data-src="assets/publication_thumbnails/cortical_topography.mp4" poster="assets/publication_thumbnails/posters/cortical_topography.webp" width="640" height="358" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://www.science.org/doi/10.1126/sciadv.ade8187">Cortical topographic motifs emerge in a self-organized map of object space</a>
@@ -312,7 +320,7 @@
         <!-- Face-deprived networks (VSS 2023, no paper) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/face_deprived.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/face_deprived.webp" width="640" height="352" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://jov.arvojournals.org/article.aspx?articleid=2791966">Face-deprived networks show distributed but not clustered face-selective maps</a>
@@ -328,7 +336,7 @@
         <!-- Visual working memory (VSS 2020, no paper) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/working_memory.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/working_memory.webp" width="640" height="358" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://jov.arvojournals.org/article.aspx?articleid=2771225">Using Deep Convolutional Neural Networks to Examine the Role of Representational Similarity in Visual Working Memory</a>
@@ -345,7 +353,7 @@
         <!-- Stability (SVRHM 2019; the CCN 2019 paper is the same project) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/stability.gif" alt="" loading="lazy">
+            <video data-src="assets/publication_thumbnails/stability.mp4" poster="assets/publication_thumbnails/posters/stability.webp" width="320" height="186" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <div class="paper-info">
             <a class="paper-title" href="assets/files/neurips_2019_svrhm.pdf">Shared Representations of Stability in Humans, Supervised, &amp; Unsupervised Neural Networks</a>
@@ -361,7 +369,7 @@
         <!-- Irradiation embrittlement (npj Comput. Mater. 2022) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/embrittlement.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/embrittlement.webp" width="221" height="166" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://www.nature.com/articles/s41524-022-00760-4">Machine learning predictions of irradiation embrittlement in reactor pressure vessel steels</a>
@@ -376,7 +384,7 @@
         <!-- Adaptive adversarial networks (Nature BME 2021) -->
         <article class="paper">
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/medical_adversarial.png" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/medical_adversarial.webp" width="640" height="290" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://www.nature.com/articles/s41551-021-00733-w">Adaptive adversarial neural networks for the analysis of lossy and domain-shifted datasets of medical images</a>
@@ -400,5 +408,6 @@
 
     <script src="background.js"></script>
     <script src="research.js"></script>
+    <script src="thumbnails.js"></script>
   </body>
 </html>
