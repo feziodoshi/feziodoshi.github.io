@@ -19,7 +19,8 @@
   --text-muted: #6b7275;
   --accent: #b23f0b;           /* links (≈5.6:1 contrast on --bg) */
   --accent-hover: #e0561b;
-  --highlight-bg: #fcf3d9;     /* highlighted paper rows */
+  --switch-line: rgba(29, 39, 42, 0.2);      /* "All · Selected" underlines */
+  --switch-line-on: rgba(178, 63, 11, 0.35);
 
   /* background animation colors (r, g, b) — used by background.js */
   --fx-pos: 224, 86, 27;       /* positional arcs: fire */
@@ -40,7 +41,8 @@
   --text-muted: #9aa2a4;
   --accent: #f28a4f;           /* ≈6:1 contrast on --bg */
   --accent-hover: #ffd27a;
-  --highlight-bg: #2c2f2b;
+  --switch-line: rgba(243, 242, 236, 0.22);
+  --switch-line-on: rgba(242, 138, 79, 0.4);
 
   --fx-pos: 242, 138, 79;
   --fx-sem: 255, 210, 122;
@@ -329,10 +331,79 @@ h2 {
 }
 
 /* ---- publications ---- */
+
+/* The "All · Selected" switch, on its own line under the heading (a little
+   apart from the Research section, so the pointer passing over it doesn't
+   brush the research hover). publications.js runs it; without JavaScript
+   there is no switch and every paper shows. */
+.pub-filter {
+  display: none;
+}
+
+.js .pubs-header h2 {
+  margin-bottom: 2px;
+}
+
+.js .pub-filter {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+/* plain words with a very light underline: the one showing is orange,
+   the other grey */
+.pub-filter button {
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--switch-line);
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.pub-filter button:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+.pub-filter button[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration-color: var(--switch-line-on);
+  cursor: default;
+}
+
+.pub-filter button:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.pub-filter-sep {
+  color: var(--text-muted);
+}
+
+/* on "Selected", the papers without data-selected are hidden */
+.js .papers[data-show="selected"] > .paper:not([data-selected]) {
+  display: none;
+}
+
+/* The space between papers is a margin rather than a flex gap: a gap
+   would stay behind for every hidden paper, and the script folds the
+   margin away along with the row. */
 .papers {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+}
+
+.paper + .paper {
+  margin-top: 4px;
 }
 
 .paper {
@@ -382,10 +453,6 @@ span.paper-title {
   color: var(--text-muted);
   border-bottom: 1px dotted var(--border-strong);
   cursor: help;
-}
-
-.highlight {
-  background-color: var(--highlight-bg);
 }
 
 /* ---- footer ---- */
@@ -489,7 +556,8 @@ span.paper-title {
   .research-summary,
   .research-hint,
   .research-card,
-  .arrow-root {
+  .arrow-root,
+  .pub-filter button {
     transition: none !important;
   }
 

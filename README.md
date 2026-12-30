@@ -13,6 +13,7 @@ It is a single static page with no build step. The layout is adapted from [Jon B
 | `background.js` | Animated margin background and the light/dark toggle |
 | `research.js` | The Research section's three directions, which branch out of the summary on hover (desktop only; phones and tablets show just the summary) |
 | `thumbnails.js` | Loads each animated publication thumbnail as it scrolls into view, and pauses it off screen |
+| `publications.js` | The "All · Selected" switch under the Publications heading. The page opens on All; Selected shows the papers marked `data-selected` in `index.html` |
 | `404.html` | "Page not found" page. Also redirects old URLs: `/research`, `/publications`, `/about`, `/cv`, and anything under the old `/files/` or `/images/` folders → `/assets/…` |
 | `favicon.ico` | Browser-tab icon (a brain; the sharp version is `assets/images/favicon.svg`, and `apple-touch-icon.png` is for phone home screens) |
 | `assets/images/` | Profile photo, logos and site icons |

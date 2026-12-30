@@ -16,7 +16,7 @@
         var t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
         document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
-        document.documentElement.classList.add('js');   // lets CSS fold the research cards only when the script can open them
+        document.documentElement.classList.add('js');   // lets CSS fold the research cards and hide unselected papers only when the scripts can bring them back
       })();
     </script>
     <meta property="og:title" content="Fenil R. Doshi">
@@ -98,23 +98,32 @@
       </section>
 
       <!-- ============ Publications ============
-           One <article class="paper"> per entry, newest first. Add class
-           "highlight" to an <article> to shade it. A link that isn't ready
-           yet is a <span class="link-pending"> instead of an <a>.
+           One <article class="paper"> per entry, newest first. The page
+           opens on "All"; papers marked <article class="paper" data-selected>
+           make up the "Selected" list (publications.js). To open on
+           "Selected" instead, set data-show="selected" on the papers list
+           below and swap the two buttons' aria-pressed values.
+           A link that isn't ready yet is a <span class="link-pending">
+           instead of an <a>.
            Thumbnails live in assets/publication_thumbnails/, sized for the
            page (WebP images about 640px wide; animations as short MP4 loops,
            each with a first-frame poster in posters/). The full-size
            originals are kept in assets/publication_thumbnails_ogsize/.
            Animations load as they scroll into view (thumbnails.js); give
            each one width/height so the page doesn't jump while loading. -->
-      <section class="section-header" id="publications">
+      <section class="section-header pubs-header" id="publications">
         <h2>Publications</h2>
+        <div class="pub-filter" role="group" aria-label="Which publications to show">
+          <button type="button" data-show="all" aria-pressed="true">All</button>
+          <span class="pub-filter-sep" aria-hidden="true">&middot;</span>
+          <button type="button" data-show="selected" aria-pressed="false">Selected</button>
+        </div>
       </section>
 
-      <div class="papers">
+      <div class="papers" data-show="all">
 
         <!-- Sparse Compositionality (ICLR 2027) -->
-        <article class="paper">
+        <article class="paper" data-selected>
           <div class="paper-thumb">
             <video data-src="assets/publication_thumbnails/sparse_compositionality.mp4" poster="assets/publication_thumbnails/posters/sparse_compositionality.webp" width="640" height="554" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
@@ -123,23 +132,6 @@
             <div class="paper-authors"><strong>Fenil R. Doshi</strong>, Matthew Kowal, Satchel Grant, Michael A. Lepori, Neehar Kondapaneni, Lee Sharkey, Lucius Bushnaq, Eric Todd, Mozes Jacobs, Matthew Finlayson, George A. Alvarez, Talia Konkle, Siddharth Boppana, Thomas Dooms, Thomas McGrath, Owen Lewis, Atticus Geiger, Ekdeep Singh Lubana, Usha Bhalla, Thomas Fel, Jack Merullo</div>
             <div class="paper-venue"><em>ICLR</em>, 2027</div>
             <div class="paper-links"><span class="link-pending" title="Link coming soon">paper</span></div>
-          </div>
-        </article>
-
-        <!-- Structuring Sparsity (under review) -->
-        <article class="paper">
-          <div class="paper-thumb">
-            <video data-src="assets/publication_thumbnails/block_sparse_featurizers.mp4" poster="assets/publication_thumbnails/posters/block_sparse_featurizers.webp" width="640" height="672" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </div>
-          <div class="paper-info">
-            <a class="paper-title" href="https://arxiv.org/abs/2606.25234">Structuring Sparsity: Block-Sparse Featurizers Capture Visual Concept Manifolds</a>
-            <div class="paper-authors">Thomas Fel, Matthew Kowal, Mozes Jacobs, Dron Hazra, Usha Bhalla, Lee Sharkey, Lucius Bushnaq, Satchel Grant, Tal Haklay, Thomas Icard, Can Rager, Michael Pearce, Daniel Wurgaft, Aiden Swann, <strong>Fenil R. Doshi</strong>, Siddharth Boppana, Curt Tigges, Nick Cammarata, Thomas Serre, Vasudev Shyam, Owen Lewis, Thomas McGrath, Jack Merullo, Ekdeep Singh Lubana, Atticus Geiger</div>
-            <div class="paper-venue"><em>arXiv</em>, 2026</div>
-            <div class="paper-links">
-              <a href="https://arxiv.org/abs/2606.25234">paper</a> /
-              <a href="https://www.goodfire.com/research/bsf-vision">blog</a> /
-              <a href="https://github.com/goodfire-ai/block-sparse-featurizer">code</a>
-            </div>
           </div>
         </article>
 
@@ -155,6 +147,23 @@
             <div class="paper-links">
               <a href="https://arxiv.org/abs/2610.20840">paper</a> /
               <a href="https://github.com/goodfire-ai/vla-geometry">code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Structuring Sparsity (under review) -->
+        <article class="paper" data-selected>
+          <div class="paper-thumb">
+            <video data-src="assets/publication_thumbnails/block_sparse_featurizers.mp4" poster="assets/publication_thumbnails/posters/block_sparse_featurizers.webp" width="640" height="672" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="paper-info">
+            <a class="paper-title" href="https://arxiv.org/abs/2606.25234">Structuring Sparsity: Block-Sparse Featurizers Capture Visual Concept Manifolds</a>
+            <div class="paper-authors">Thomas Fel, Matthew Kowal, Mozes Jacobs, Dron Hazra, Usha Bhalla, Lee Sharkey, Lucius Bushnaq, Satchel Grant, Tal Haklay, Thomas Icard, Can Rager, Michael Pearce, Daniel Wurgaft, Aiden Swann, <strong>Fenil R. Doshi</strong>, Siddharth Boppana, Curt Tigges, Nick Cammarata, Thomas Serre, Vasudev Shyam, Owen Lewis, Thomas McGrath, Jack Merullo, Ekdeep Singh Lubana, Atticus Geiger</div>
+            <div class="paper-venue"><em>arXiv</em>, 2026</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2606.25234">paper</a> /
+              <a href="https://www.goodfire.com/research/bsf-vision">blog</a> /
+              <a href="https://github.com/goodfire-ai/block-sparse-featurizer">code</a>
             </div>
           </div>
         </article>
@@ -191,9 +200,9 @@
         </article>
 
         <!-- BFD (arXiv 2026) -->
-        <article class="paper">
+        <article class="paper" data-selected>
           <div class="paper-thumb">
-            <img src="assets/publication_thumbnails/bfd.webp" width="640" height="355" alt="" loading="lazy">
+            <img src="assets/publication_thumbnails/bfd.webp" width="640" height="673" alt="" loading="lazy">
           </div>
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2601.05328">Bi-orthogonal Factor Decomposition for Vision Transformers</a>
@@ -210,7 +219,7 @@
         </article>
 
         <!-- Visual Anagrams (NeurIPS 2025) -->
-        <article class="paper">
+        <article class="paper" data-selected>
           <div class="paper-thumb">
             <video data-src="assets/publication_thumbnails/visual_anagrams.mp4" poster="assets/publication_thumbnails/posters/visual_anagrams.webp" width="622" height="200" muted loop playsinline preload="none" aria-hidden="true"></video>
             <img src="assets/publication_thumbnails/visual_anagrams_strip.webp" width="640" height="99" alt="" loading="lazy">
@@ -261,7 +270,7 @@
         </article>
 
         <!-- Contour integration (PLOS Comp Bio 2025) -->
-        <article class="paper">
+        <article class="paper" data-selected>
           <div class="paper-thumb">
             <video data-src="assets/publication_thumbnails/contour_integration.mp4" poster="assets/publication_thumbnails/posters/contour_integration.webp" width="640" height="214" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
@@ -299,7 +308,7 @@
         </article>
 
         <!-- Cortical topography (Science Advances 2023) -->
-        <article class="paper">
+        <article class="paper" data-selected>
           <div class="paper-thumb">
             <video data-src="assets/publication_thumbnails/cortical_topography.mp4" poster="assets/publication_thumbnails/posters/cortical_topography.webp" width="640" height="358" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
@@ -409,5 +418,6 @@
     <script src="background.js"></script>
     <script src="research.js"></script>
     <script src="thumbnails.js"></script>
+    <script src="publications.js"></script>
   </body>
 </html>
