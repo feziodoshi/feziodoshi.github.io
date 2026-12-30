@@ -362,8 +362,9 @@ h2 {
   font-weight: 700;
 }
 
+/* a title with no link yet: same colour as the linked ones */
 span.paper-title {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .paper-authors,
